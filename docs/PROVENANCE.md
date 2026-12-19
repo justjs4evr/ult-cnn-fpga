@@ -41,7 +41,7 @@ After these changes: `verification/verify_rtl.py` reproduced **26/26 PASS, 632,2
 | Item | Reason |
 |---|---|
 | Training/evaluation images (23,948 labelled Webots images; raw captures; `AICAR_*데이터*.zip`, ~2.3 GB) | size — available on request |
-| `cnn_direct_board.fs` bitstream (7.3 MB) | build artefact — to be attached to a GitHub release |
+| `cnn_direct_board.fs` bitstream (7.3 MB) | build artefact. Attached to GitHub release `v1.0-mcsoc2027`; copied from `handoff_20261101_CNN_vehicle/AICAR_CNN_Vehicle/ULT_CNN/direct_link_20261031/bitstreams/`, SHA-256 `65150b3cf6f58d8474c640959b46e0c9432ae4f189e427e9e2f2fe74660663f3` (equal to `cnn_direct_board_build.json`) |
 | ESP32 build outputs (`.elf`, `.map`, `.merged.bin`), UNO `.hex` | build artefacts |
 | Bundled Icarus Verilog binaries, Python `.venv`, vendored pyserial sources | third-party tools; install separately |
 | `predictions.csv`, dataset split manifests (1–3 MB CSV) | derived from the dataset |
@@ -51,5 +51,11 @@ After these changes: `verification/verify_rtl.py` reproduced **26/26 PASS, 632,2
 ## Known gaps
 
 * `verification/tb/stream_tb.sv` reads `test_data/*.hex` files that were not present in any archive; that testbench is included for reference only.
-* The following items referenced in the author's notes were not found in the archives: `fpga_board_test_20261031/` (LED/PLL build log, `physical_observations.json`), `asic_scenarios.json`, `worked_mac_example.json`, and direct-link run `20261031_102534_556656`.
+* Searched again on 2026-12-19 in `handoff_20261025`, `handoff_20261101_CNN_vehicle`, `research_paper_20261101` (Google Drive and USB copies), `C:\AICAR` and the user profile; still **not found**:
+  * Defect evidence for paper Table IV (`results/defects/`): the saturating conversion outputs of 2026-10-25 08:13:32 / 08:15:18 / 08:16:16, the failing (`IF0008`) synthesis log of 08:17 and the 08:19 re-run, the LED build logs of 2026-10-31 08:57 (`CT1130`, `PLL_L[0]`) with the fixed build, and `physical_observations.json` (`fpga_board_test_20261031/`). The archived copies carry copy-time timestamps (10:17) and contain only post-fix outputs.
+  * The fault-injection run `mutation_test_20261211/` (`report.json`, `summary.md`, 16 mutant diffs, `run_all.sh`, baseline and negative-control results) for `verification/mutation/`. Because `run_all.sh` is missing, no path adaptation was made and the 12 / 16 result was not re-run. The per-mutant table in `verification/mutation/README.md` is transcribed from the run report `KSEF_Stage3_RTL_변이시험_결과.docx` (SHA-256 `72c36a8c9b5595763bd3a1a40498c02426173e7a8aa944b21469a28d82a1ce97`), which is not committed because its hyperlinks contain a personal cloud-storage ID; its link to `report.json` points to a OneDrive folder where that file no longer exists.
+  * `worked_mac_example.json` (Conv1 worked check, output 6,762 at index 190).
+  * `asic_scenarios.json`. The paper's ASIC figures are calculations from the 632,216-cycle schedule.
+  * Direct-link run `20261031_102534_556656`. The README round-trip row (128.723 ms) therefore cites `results/direct_link_20261031/direct_stage_status.json` (`direct_UART_round_trip_us.mean = 128723.2`).
+* Paper v12 figure sources (`figs/*.pdf`) were not available, so `docs/figures/` still holds the 2026-11-01 figures; see `docs/figures/README.md`.
 * The direct-link run included here (`20261031_102155_709187`) has a 5-frame mean round trip of 128.692 ms; `direct_stage_status.json` records a separate 5-frame measurement with mean 128.723 ms (min 128.309, max 129.119 ms).
