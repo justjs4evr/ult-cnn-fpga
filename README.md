@@ -1,6 +1,6 @@
 # ULT-CNN FPGA Accelerator
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25409738.svg)](https://doi.org/10.5281/zenodo.25409738)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25410341.svg)](https://doi.org/10.5281/zenodo.25410341)
 
 **LLM-assisted RTL design of a CNN inference accelerator on a low-cost FPGA (Sipeed Tang Nano 20K), deployed on a small autonomous vehicle to offload lane-scene inference from a Raspberry Pi.**
 
@@ -133,7 +133,7 @@ gw_sh fpga/build.tcl          # outputs to rtl/impl/pnr/cnn_direct_board.fs
 openFPGALoader -b tangnano20k -f rtl/impl/pnr/cnn_direct_board.fs   # write to flash
 ```
 
-The original bitstream (SHA-256 `65150b3c…`, listed in `cnn_direct_board_build.json`) is not committed; it is attached to the [`v1.0-mcsoc2027` release](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.0-mcsoc2027).
+The original bitstream (SHA-256 `65150b3c…`, listed in `cnn_direct_board_build.json`) is not committed; it is attached to the [`v1.1-mcsoc2027` release](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.1-mcsoc2027).
 
 ### 3. XIAO ESP32S3 firmware
 
@@ -181,7 +181,7 @@ The training dataset (23,948 Webots images in six classes, hand-labelled, split 
 
 ## Citation
 
-The version referenced by the paper is archived on Zenodo as [`v1.0-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.0-mcsoc2027), DOI [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738) (all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737)).
+The version referenced by the paper is archived on Zenodo as [`v1.1-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.1-mcsoc2027), DOI [10.5281/zenodo.25410341](https://doi.org/10.5281/zenodo.25410341); the earlier `v1.0-mcsoc2027` (without the defect and fault-injection evidence) is [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738) (all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737)).
 
 The accompanying paper (submitted to IEEE MCSoC 2027):
 
