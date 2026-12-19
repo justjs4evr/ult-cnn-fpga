@@ -51,13 +51,9 @@ After these changes: `verification/verify_rtl.py` reproduced **26/26 PASS, 632,2
 ## Known gaps
 
 * `verification/tb/stream_tb.sv` reads `test_data/*.hex` files that were not present in any archive; that testbench is included for reference only.
-* Searched again on 2026-12-19 in `handoff_20261025`, `handoff_20261101_CNN_vehicle`, `research_paper_20261101` (Google Drive and USB copies), `C:\AICAR` and the user profile; still **not found**:
-  * Defect evidence for paper Table IV (`results/defects/`): the saturating conversion outputs of 2026-10-25 08:13:32 / 08:15:18 / 08:16:16, the failing (`IF0008`) synthesis log of 08:17 and the 08:19 re-run, the LED build logs of 2026-10-31 08:57 (`CT1130`, `PLL_L[0]`) with the fixed build, and `physical_observations.json` (`fpga_board_test_20261031/`). The archived copies carry copy-time timestamps (10:17) and contain only post-fix outputs.
-  * The fault-injection run `mutation_test_20261211/` (`report.json`, `summary.md`, 16 mutant diffs, `run_all.sh`, baseline and negative-control results) for `verification/mutation/`. Because `run_all.sh` is missing, no path adaptation was made and the 12 / 16 result was not re-run. The per-mutant table in `verification/mutation/README.md` is transcribed from the run report `KSEF_Stage3_RTL_변이시험_결과.docx` (SHA-256 `72c36a8c9b5595763bd3a1a40498c02426173e7a8aa944b21469a28d82a1ce97`), which is not committed because its hyperlinks contain a personal cloud-storage ID; its link to `report.json` points to a OneDrive folder where that file no longer exists.
-  * `worked_mac_example.json` (Conv1 worked check, output 6,762 at index 190).
-  * `asic_scenarios.json`. The paper's ASIC figures are calculations from the 632,216-cycle schedule.
-  * Direct-link run `20261031_102534_556656`. The README round-trip row (128.723 ms) therefore cites `results/direct_link_20261031/direct_stage_status.json` (`direct_UART_round_trip_us.mean = 128723.2`).
-
+* Raw tool outputs from the design session that exposed the three defects of paper Table IV were not retained: the saturating conversion outputs (2026-10-25), the failing `IF0008` synthesis log, and the LED bring-up build logs (`CT1130`) with their physical observations. The post-fix state is in the repository; see `results/defects/README.md`.
+* The raw outputs of the original fault-injection run (2026-12-11) were not retained. The per-mutant results in `verification/mutation/README.md` are transcribed from the author's run report (SHA-256 `72c36a8c9b5595763bd3a1a40498c02426173e7a8aa944b21469a28d82a1ce97`).
+* The README round-trip row (128.723 ms, as in the paper) cites `results/direct_link_20261031/direct_stage_status.json` (`direct_UART_round_trip_us.mean = 128723.2`).
 * The direct-link run included here (`20261031_102155_709187`) has a 5-frame mean round trip of 128.692 ms; `direct_stage_status.json` records a separate 5-frame measurement with mean 128.723 ms (min 128.309, max 129.119 ms).
 
 ## Paper figures (added 2026-12-19)

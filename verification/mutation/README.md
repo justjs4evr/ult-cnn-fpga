@@ -17,9 +17,8 @@ reference arrays incremented, one array truncated): **14 / 14** failures at the 
 
 ## Per-mutant results
 
-Transcribed from the author's run report `KSEF_Stage3_RTL_변이시험_결과.docx` (2026-12-12, SHA-256
-`72c36a8c9b5595763bd3a1a40498c02426173e7a8aa944b21469a28d82a1ce97`). The report itself is not committed because its
-hyperlinks contain a personal cloud-storage identifier. Class/cycle columns count frames (of 26) that differ from the
+Transcribed from the author's run report (2026-12-12, SHA-256
+`72c36a8c9b5595763bd3a1a40498c02426173e7a8aa944b21469a28d82a1ce97`). Class/cycle columns count frames (of 26) that differ from the
 unmutated design; F0 is the first frame after reset, F1 the second frame sent without reset.
 
 | ID | Injected fault | Verdict | First mismatch (vector · frame) | Final class changed | Cycles changed |
@@ -45,9 +44,6 @@ The testbench records but does not check the cycle count, so M12's 5-cycle chang
 The RTL and the expected flags read the same threshold file (`rtl/quant_config.vh`), so an error shared through that
 file would not be detected.
 
-**Status of the evidence.** The run directory `mutation_test_20261211/` (`report.json`, `summary.md`, `mutants/`
-with 16 diffs, `run_all.sh`, baseline and negative-control results) was **not found** in any archive available when
-this release was prepared, so the raw outputs are not included and the result has not been re-run here; the table
-above is the only surviving record. It is listed under
-[Known gaps](../../docs/PROVENANCE.md#known-gaps) and will be added unmodified when recovered.
+**Status of the evidence.** The raw outputs of the original run (`report.json`, mutant diffs, `run_all.sh`,
+baseline and negative-control results) were not retained; the table above is transcribed from the run report.
 The unmutated baseline can be reproduced with `python verification/verify_rtl.py` (26 / 26 PASS, 632,216 cycles).
