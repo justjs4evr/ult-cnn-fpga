@@ -57,5 +57,18 @@ After these changes: `verification/verify_rtl.py` reproduced **26/26 PASS, 632,2
   * `worked_mac_example.json` (Conv1 worked check, output 6,762 at index 190).
   * `asic_scenarios.json`. The paper's ASIC figures are calculations from the 632,216-cycle schedule.
   * Direct-link run `20261031_102534_556656`. The README round-trip row (128.723 ms) therefore cites `results/direct_link_20261031/direct_stage_status.json` (`direct_UART_round_trip_us.mean = 128723.2`).
-* Paper v12 figure sources (`figs/*.pdf`) were not available, so `docs/figures/` still holds the 2026-11-01 figures; see `docs/figures/README.md`.
+
 * The direct-link run included here (`20261031_102155_709187`) has a 5-frame mean round trip of 128.692 ms; `direct_stage_status.json` records a separate 5-frame measurement with mean 128.723 ms (min 128.309, max 129.119 ms).
+
+## Paper figures (added 2026-12-19)
+
+`docs/figures/` was replaced with Figs. 1–6 of paper v12, copied unchanged from `figs/` of `MCSoC2027_FPGA_CNN_LaTeX_v12.zip`, with their sources from `figure_sources/` (only those of the six figures; `fig_fsm_en.tex` is not used in v12 and was not copied).
+
+| File | SHA-256 |
+|---|---|
+| `docs/figures/fig_system_en.pdf` | `2274a8800a9ccf009ec192382e2dc1212133366c36ab5d0c2c2648b99da86b10` |
+| `docs/figures/fig_preproc_en.pdf` | `4e8f87a528c381d6204f809249135f0ba6fe795b891656ce820eb644233cf13f` |
+| `docs/figures/fig_process_en.pdf` | `82aa7144fdb8bdb0146c3e0a4152c4fc0887a39338460b2b47e1fe9d2ba70de9` |
+| `docs/figures/fig_accel_en.pdf` | `890b9b76ff2cdbd53886dbd1cb3e44e9cc1d9862502b58efcd734dc1b3938f3c` |
+| `docs/figures/fig_confusion_en.pdf` | `191dcecc5671611a117f2a92c1216f620a655ba3a203085a9c5a8764ef1e1dd1` |
+| `docs/figures/fig_latency_en.pdf` | `05ae7aa5f7b2d5cbd3e7a5361ade336fe4e921249428168c823df8d81f6a4400` |

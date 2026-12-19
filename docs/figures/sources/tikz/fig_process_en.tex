@@ -1,0 +1,44 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common_en}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  inner/.style={draw=navy,line width=0.5pt,fill=white,rounded corners=1mm,minimum width=29mm,minimum height=17mm,align=center,inner sep=1mm},
+  inner2/.style={inner,draw=corange!70!black,minimum width=31mm},
+  cell/.style={draw=cteal!55,line width=0.5pt,fill=white,rounded corners=0.8mm,minimum width=45.5mm,minimum height=13mm,anchor=north west,align=left,inner sep=1.6mm},
+  arr/.style={->,line width=0.8pt}]
+% ---------- 1단계 ----------
+\draw[navy,line width=0.9pt,fill=lblue,rounded corners=1.5mm] (0,0) rectangle (68,-28);
+\node[anchor=north west,navy,font=\bfseries\fs{7.5}{9}] at (2,-1.6) {Phase 1: Problem and model definition};
+\node[inner] (a) at (17,-17) {{\bfseries\fs{7}{8.4}Data and labels}\\[1.2mm]{\fs{7}{8.4}\color{cgray}Webots, 23,948 images}\\{\fs{7}{8.4}\color{cgray}6 driving classes}};
+\node[inner] (b) at (51,-17) {{\bfseries\fs{7}{8.4}Model and wiring}\\[1.2mm]{\fs{7}{8.4}\color{cgray}Lane CNN, 2,977 params}\\{\fs{7}{8.4}\color{cgray}16×16 + 64×64 inputs}};
+\draw[arr,navy] (a.east) -- (b.west);
+% ---------- 2단계 ----------
+\draw[cyellow,line width=0.9pt,fill=lyellow,rounded corners=1.5mm,dash pattern=on 2.2mm off 1.2mm] (80,0) rectangle (150,-28);
+\node[anchor=north west,corange,font=\bfseries\fs{7}{8.4}] at (81.5,-1.6) {Phase 2: LLM-assisted design and repair loop};
+\node[inner2] (c) at (98,-17) {{\bfseries\fs{7}{8.4}Q-formats + RTL}\\[1.2mm]{\fs{7}{8.4}\color{cgray}shared MAC datapath}\\{\fs{7}{8.4}\color{cgray}UART link, CRC16}};
+\node[inner2] (d) at (132.5,-17) {{\bfseries\fs{7}{8.4}Synth · P\&R · flash}\\[1.2mm]{\fs{7}{8.4}\color{cgray}Gowin, 20 MHz met}\\{\fs{7}{8.4}\color{cgray}Tang Nano 20K}};
+\draw[arr,corange] (c.east) -- (d.west);
+% 1단계 -> 2단계
+\draw[arr,corange] (68,-17) -- (80,-17) node[midway,above=0.6mm,align=center,font=\bfseries\fs{7}{8.4},corange] {LLM\\requests};
+% ---------- 오류 박스 ----------
+\draw[cred,line width=0.8pt,fill=lred,rounded corners=1mm] (78,-32) rectangle (150,-45);
+\node[cred,font=\bfseries\fs{7}{8.4}] at (114,-35) {Three defects exposed by verification tools};
+\node[black!80,font=\fs{7}{8.4},align=center] at (114,-40.8) {1) 55,532 saturations → Q-format retune (0)\\2) LUT4 overflow → block ROM\quad 3) PLL\_L[0] → PLL\_L};
+\draw[arr,cred] (96,-28) -- (96,-32);
+\draw[arr,cred] (138,-32) -- (138,-28);
+% ---------- 3단계 ----------
+\draw[cteal,line width=0.9pt,fill=lteal,rounded corners=1.5mm] (0,-50) rectangle (150,-88);
+\node[anchor=north west,cteal!80!black,font=\bfseries\fs{8}{9.6}] at (2.5,-51.6) {Phase 3 \enspace|\enspace Staged verification from model to vehicle};
+\def\cellA#1#2#3#4#5{\draw[cteal!55,line width=0.5pt,fill=white,rounded corners=0.8mm] (#1,#2) rectangle ++(45.5,-14.2);
+ \node[anchor=north west,align=left,inner sep=0pt] at ($(#1,#2)+(2.2,-1.6)$) {{\bfseries\fs{7.5}{9}\color{cteal!80!black}#3}\\[0.9mm]{\fs{7}{8.4}#4}\\{\fs{7}{8.4}#5}};}
+\cellA{3}{-56.4}{1\enspace Model accuracy}{2,406 labeled images}{accuracy 85.41\%}
+\cellA{52.25}{-56.4}{2\enspace Integer conversion}{float vs.\ integer model}{4,569/4,569 final classes match}
+\cellA{101.5}{-56.4}{3\enspace RTL simulation}{13 vectors × 2 runs}{26 frames, every layer}
+\cellA{3}{-71.9}{4\enspace Board replay}{14 stored inputs}{24 responses compared}
+\cellA{52.25}{-71.9}{5\enspace Direct camera}{5 live camera frames}{preprocessing + output}
+\cellA{101.5}{-71.9}{6\enspace Host and vehicle}{30 s reception, CPU test}{5 s / 10 s supervised runs}
+% 화살표: 1단계 -> 3단계, 오류 -> 3단계
+\draw[arr,navy] (26,-28) -- (26,-50) node[midway,right=1mm,align=left,font=\bfseries\fs{7}{8.4},navy] {float model · integer reference\\(golden reference)};
+\draw[arr,corange] (116,-45) -- (116,-50);
+\end{tikzpicture}
+\end{document}

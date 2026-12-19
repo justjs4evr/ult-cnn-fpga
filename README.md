@@ -26,7 +26,7 @@ A 2,977-parameter dual-input CNN ("ULT CNN", the *dual-input lane CNN* in the pa
 * **Accelerator** – one shared 16×16-bit MAC and one activation memory serve the steering path and then the context path; signed 16-bit weights/activations with per-layer Q-formats, 64-bit accumulator, 2,977 parameters stored as ten `$readmemh` files in block RAM. A frame always takes exactly 632,216 cycles (31.611 ms at 20 MHz).
 * **Link** – stop-and-wait UART 8N1 frames (460,800 bps): 16-byte header + 4,352 bytes of image data + CRC16 (4,370 B). The FPGA returns each result packet to the XIAO on a second UART line (Tang pin 74), which closes the stop-and-wait handshake, and sends the same packet to the Pi over the board's USB serial bridge (pin 69). The 36-byte result carries frame ID, timestamp, cycle count, model ID, raw class, context flags, 32-bit context score and CRC16.
 
-Figures: [`docs/figures/`](docs/figures) (architecture, FSM, preprocessing, confusion matrix, CPU comparison, latency).
+Figures (paper v12, Figs. 1–6): [`docs/figures/`](docs/figures/README.md) (system overview, preprocessing, design and verification flow, accelerator datapath, confusion matrix, latency breakdown).
 
 ## Key results
 

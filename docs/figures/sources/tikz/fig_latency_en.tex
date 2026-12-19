@@ -1,0 +1,29 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common_en}
+\colorlet{bar1}{cblue}
+\colorlet{bar2}{corange}
+\colorlet{bar3}{cteal}
+\colorlet{bar4}{cgray}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\def\X{35}      % 막대 시작 x
+\def\S{0.1365}  % mm per ms
+\def\H{5.2}     % 막대 높이
+\foreach \t in {50,100,...,350} \draw[black!25,dash pattern=on 0.8mm off 0.6mm,line width=0.35pt] (\X+\t*\S,0.5) -- (\X+\t*\S,-35.5);
+\foreach \y/\c/\v/\a/\b in {-4/bar1/31.611/{FPGA CNN core inference}/{(632,216 cycles @ 20 MHz)},
+                            -13/bar2/94.835/{UART input transfer bound}/{(4,370 B @ 460,800 bps)},
+                            -22/bar3/128.723/{Camera link round trip}/{(measured, 5-frame mean)},
+                            -31/bar4/315.150/{Pi result interval}/{(capture, preproc., USB)}}{
+  \fill[\c] (\X,\y+\H/2) rectangle (\X+\v*\S,\y-\H/2);
+  \node[anchor=east,align=right,font=\fs{7}{8.4}] at (\X-1.2,\y) {\a\\\b};}
+\node[anchor=west,font=\bfseries\fs{7}{8.4}] at (\X+31.611*\S+0.8,-4) {31.611 ms};
+\node[anchor=west,font=\bfseries\fs{7}{8.4}] at (\X+94.835*\S+0.8,-13) {94.835 ms};
+\node[anchor=west,font=\bfseries\fs{7}{8.4}] at (\X+128.723*\S+0.8,-22) {128.723 ms};
+\node[anchor=east,font=\bfseries\fs{7}{8.4},white] at (\X+315.150*\S-0.8,-31) {315.150 ms};
+\draw[black!85,line width=0.5pt] (\X,0.5) -- (\X,-35.5) -- (\X+352*\S,-35.5);
+\foreach \t in {0,50,...,350}{\draw[black!85,line width=0.5pt] (\X+\t*\S,-35.5) -- (\X+\t*\S,-36.3);
+  \node[anchor=north,font=\fs{7}{8.4}] at (\X+\t*\S,-36.4) {\t};}
+\node[anchor=north,font=\bfseries\fs{7}{8.4}] at (\X+175*\S,-39.6) {Time (ms)};
+%\node[anchor=south,font=\bfseries\fs{7}{8.4},navy] at (\X+150*\S,1.2) {측정 구간별 지연 시간 비교 (서로 다른 측정 경계 구분)};
+\end{tikzpicture}
+\end{document}
