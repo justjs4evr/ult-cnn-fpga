@@ -1,5 +1,7 @@
 # ULT-CNN FPGA Accelerator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25409738.svg)](https://doi.org/10.5281/zenodo.25409738)
+
 **LLM-assisted RTL design of a CNN inference accelerator on a low-cost FPGA (Sipeed Tang Nano 20K), deployed on a small autonomous vehicle to offload lane-scene inference from a Raspberry Pi.**
 
 A 2,977-parameter dual-input CNN ("ULT CNN", the *dual-input lane CNN* in the paper) classifies the lane scene into six driving actions plus an intersection score. Its complete integer inference datapath runs in on-chip memory of a Gowin GW2AR-18C FPGA, receives preprocessed camera frames from a XIAO ESP32S3 over UART, and returns a 36-byte result packet to the Raspberry Pi 3B+, which drives the motors through an Arduino UNO. Correctness is established in six stages, each checked against its own oracle, plus a synthesis/placement build gate on every build: float model, integer reference validated against the float model, RTL simulation, board replay, live camera link, and the vehicle.
@@ -178,6 +180,8 @@ python model/fpga_export/export_fpga.py      # Q-format conversion, weights, vec
 The training dataset (23,948 Webots images in six classes, hand-labelled, split by input hash into 19,169 / 2,373 / 2,406) is not included because of its size. **Data is available on request.**
 
 ## Citation
+
+The version referenced by the paper is archived on Zenodo as [`v1.0-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.0-mcsoc2027), DOI [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738) (all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737)).
 
 The accompanying paper (submitted to IEEE MCSoC 2027):
 
