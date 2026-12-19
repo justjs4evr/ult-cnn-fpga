@@ -1,0 +1,41 @@
+*** GOWIN Tcl Command Line Console  *** 
+current device: GW2AR-18C  GW2AR-LV18QN88C8/I7
+add new file: "rtl/ult_context_core.sv"
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv'
+Analyzing included file 'C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\quant_config.vh'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":4)
+Back to file 'C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":4)
+WARN  (EX2729) : Overflow of 32-bit signed integer 2147483648, using -2147483648 instead("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":154)
+Compiling module 'ult_context_core'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":5)
+Extracting RAM for identifier 'legacy_img'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":21)
+Extracting RAM for identifier 'context_img'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":21)
+Extracting RAM for identifier 'c1'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":22)
+Extracting RAM for identifier 'p1'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":22)
+Extracting RAM for identifier 'c2'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":23)
+Extracting RAM for identifier 'p2'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":23)
+Extracting RAM for identifier 'fc1'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":24)
+Extracting RAM for identifier 'logits'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":24)
+Extracting RAM for identifier 'conv1_w'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":25)
+Extracting RAM for identifier 'conv1_b'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":25)
+Extracting RAM for identifier 'conv2_w'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":26)
+Extracting RAM for identifier 'conv2_b'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":26)
+Extracting RAM for identifier 'fc1_w'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":27)
+Extracting RAM for identifier 'fc1_b'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":27)
+Extracting RAM for identifier 'fc2_w'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":28)
+Extracting RAM for identifier 'fc2_b'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":28)
+Extracting RAM for identifier 'context_w'("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":29)
+WARN  (EX3780) : Using initial value of 'context_b' since it is never assigned("C:\AICAR\ULT_CNN\fpga_release_20261025\rtl\ult_context_core.sv":49)
+NOTE  (EX0101) : Current top module is "ult_context_core"
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+ERROR (IF0008) : The number(32768) of LUT4 used to infer "fc1_w" exceeds the resource limit(20736) of current device(GW2AR-LV18QN88C8/I7)
+GowinSynthesis finish
+
+    while executing
+"run syn"
+    (file "C:\AICAR\ULT_CNN\fpga_release_20261025\gowin_synthesis.tcl" line 9)

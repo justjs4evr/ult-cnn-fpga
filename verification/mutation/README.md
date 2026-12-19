@@ -17,8 +17,7 @@ reference arrays incremented, one array truncated): **14 / 14** failures at the 
 
 ## Per-mutant results
 
-Transcribed from the author's run report (2026-12-12, SHA-256
-`72c36a8c9b5595763bd3a1a40498c02426173e7a8aa944b21469a28d82a1ce97`). Class/cycle columns count frames (of 26) that differ from the
+From [`summary.md`](summary.md) and [`report.json`](report.json) of the original run. Class/cycle columns count frames (of 26) that differ from the
 unmutated design; F0 is the first frame after reset, F1 the second frame sent without reset.
 
 | ID | Injected fault | Verdict | First mismatch (vector · frame) | Final class changed | Cycles changed |
@@ -44,6 +43,24 @@ The testbench records but does not check the cycle count, so M12's 5-cycle chang
 The RTL and the expected flags read the same threshold file (`rtl/quant_config.vh`), so an error shared through that
 file would not be detected.
 
-**Status of the evidence.** The raw outputs of the original run (`report.json`, mutant diffs, `run_all.sh`,
-baseline and negative-control results) were not retained; the table above is transcribed from the run report.
+## Files
+
+Copied unchanged from the original run directory `mutation_test_20261211/`:
+
+| File | Content |
+|---|---|
+| [`report.json`](report.json) | verdict, final class, cycles and first failure for every mutant × vector, input file hashes before and after |
+| [`summary.md`](summary.md) | the run summary (in Korean) |
+| [`mutants/`](mutants) | `M01.diff` … `M16.diff` (identical copies of `M01/change.diff` … `M16/change.diff`) |
+| [`baseline/`](baseline) | unmutated run: `rtl_verification.json` and 13 logs with two PASS frames each |
+| [`negative_controls/`](negative_controls) | `results.json` and 14 logs (13 reference arrays +1, one array shortened); `FATAL` means the comparator caught the planted mismatch |
+| [`run_all.sh`](run_all.sh) | the original entry point |
+
+`run_all.sh` starts `experiment.py` from the original run directory, which also held the Python driver, RTL, vectors,
+weights and a Windows Icarus build; the driver was not part of the recovered bundle, so `run_all.sh` is kept unchanged
+for reference and no path constants were adapted. The baseline in `report.json` (`hashes_before`) is byte-identical to
+this repository's `rtl/`, `rtl/weights/`, `verification/tb/` and `verification/vectors/` for 213 of 215 files; the two
+others are `manifest.json` (path strings only) and the original `verify_rtl.py`. Each diff therefore applies to this
+repository's RTL or weights.
+
 The unmutated baseline can be reproduced with `python verification/verify_rtl.py` (26 / 26 PASS, 632,216 cycles).

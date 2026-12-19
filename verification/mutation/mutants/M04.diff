@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M04/rtl/ult_context_core.sv
+@@ -164,7 +164,7 @@
+                         case(stage)
+                             0:c1[o]<=act16(total,conv1_b[out_channel],`CONV1_SHIFT,1'b1);
+                             1:c2[o]<=act16(total,conv2_b[out_channel],`CONV2_SHIFT,1'b1);
+-                            2:fc1[o]<=act16(total,fc1_b[o],`FC1_SHIFT,1'b1);
++                            2:fc1[o]<=act16(total,fc1_b[o],`FC1_SHIFT-1,1'b1);
+                             3:logits[o]<=act16(total,fc2_b[o],`FC2_SHIFT,1'b0);
+                             4:begin
+                                 if(context_q64>64'sd2147483647)context_logit_q<=32'sh7fffffff;

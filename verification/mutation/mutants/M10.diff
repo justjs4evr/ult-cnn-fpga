@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M10/rtl/ult_context_core.sv
+@@ -116,7 +116,7 @@
+                     ky=k/3-1;kx=k%3-1;
+                     input_inside=(row+ky>=0 && row+ky<dim && col+kx>=0 && col+kx<dim);
+                     addr=context_pass ? ((row+ky)<<6)+col+kx : ((row+ky)<<4)+col+kx;
+-                    weight_addr=out_channel*9+k;last_k=8;shift_bits=`CONV1_SHIFT;
++                    weight_addr=out_channel*9+(k+1)%9;last_k=8;shift_bits=`CONV1_SHIFT;
+                 end
+                 1: begin
+                     if(context_pass)begin row=(o&1023)>>5;col=o&31;out_channel=o>>10;dim=32;area=1024;last_o=6143;end

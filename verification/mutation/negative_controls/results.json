@@ -1,0 +1,198 @@
+[
+  {
+    "layer": "legacy_conv1",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy conv1",
+      "index": 0,
+      "message": "legacy conv1 0 got 1 expected 2"
+    },
+    "log": "negative_controls/legacy_conv1_plus1/simulation.log"
+  },
+  {
+    "layer": "legacy_pool1",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy pool1",
+      "index": 0,
+      "message": "legacy pool1 0"
+    },
+    "log": "negative_controls/legacy_pool1_plus1/simulation.log"
+  },
+  {
+    "layer": "legacy_conv2",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy conv2",
+      "index": 0,
+      "message": "legacy conv2 0"
+    },
+    "log": "negative_controls/legacy_conv2_plus1/simulation.log"
+  },
+  {
+    "layer": "legacy_pool2",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy pool2",
+      "index": 0,
+      "message": "legacy pool2 0"
+    },
+    "log": "negative_controls/legacy_pool2_plus1/simulation.log"
+  },
+  {
+    "layer": "legacy_fc1",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy fc1",
+      "index": 0,
+      "message": "legacy fc1 0"
+    },
+    "log": "negative_controls/legacy_fc1_plus1/simulation.log"
+  },
+  {
+    "layer": "legacy_logits",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy logits",
+      "index": 0,
+      "message": "legacy logits 0"
+    },
+    "log": "negative_controls/legacy_logits_plus1/simulation.log"
+  },
+  {
+    "layer": "context_conv1",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "context conv1",
+      "index": 0,
+      "message": "context conv1 0 got 5610 expected 5611"
+    },
+    "log": "negative_controls/context_conv1_plus1/simulation.log"
+  },
+  {
+    "layer": "context_pool1",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "context pool1",
+      "index": 0,
+      "message": "context pool1 0"
+    },
+    "log": "negative_controls/context_pool1_plus1/simulation.log"
+  },
+  {
+    "layer": "context_conv2",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "context conv2",
+      "index": 0,
+      "message": "context conv2 0 got 10764 expected 10765"
+    },
+    "log": "negative_controls/context_conv2_plus1/simulation.log"
+  },
+  {
+    "layer": "context_pool2",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "context pool2",
+      "index": 0,
+      "message": "context pool2 0"
+    },
+    "log": "negative_controls/context_pool2_plus1/simulation.log"
+  },
+  {
+    "layer": "context_logit",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "context logit",
+      "index": 0,
+      "message": "context logit got -48503 expected -48502"
+    },
+    "log": "negative_controls/context_logit_plus1/simulation.log"
+  },
+  {
+    "layer": "raw_class",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "raw class",
+      "index": 0,
+      "message": "raw class"
+    },
+    "log": "negative_controls/raw_class_plus1/simulation.log"
+  },
+  {
+    "layer": "class_result",
+    "change": "+1",
+    "index": 0,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "final class",
+      "index": 0,
+      "message": "final class"
+    },
+    "log": "negative_controls/class_result_plus1/simulation.log"
+  },
+  {
+    "layer": "legacy_conv1",
+    "change": "shorten_by_one",
+    "index": 767,
+    "original_test": "FAIL",
+    "expected_rejection_observed": true,
+    "returncode": 1,
+    "first_failure": {
+      "layer": "legacy conv1",
+      "index": 767,
+      "message": "legacy conv1 767 got 0 expected x"
+    },
+    "log": "negative_controls/legacy_conv1_short/simulation.log"
+  }
+]

@@ -1,0 +1,8 @@
+--- baseline/weights/conv1_w.hex
++++ M16/weights/conv1_w.hex
+@@ -1,4 +1,4 @@
+-5583
++5584
+ 4CDF
+ 013D
+ 5DED

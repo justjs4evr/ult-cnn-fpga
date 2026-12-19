@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-31",
+  "connection": {
+    "device_id": "0x0000081B",
+    "reported_family": "GW2AR",
+    "device_name_candidates": ["GW2A-18C", "GW2AR-18C"],
+    "cable_index": 4,
+    "channel": 1,
+    "usb_verified": true
+  },
+  "led_bringup": {
+    "passed": true,
+    "evidence": "User reported: 0.5초 간격으로 깜빡여, after successful SRAM Program of led_bringup.fs",
+    "observation_source": "user report, not remote optical measurement",
+    "bitstream_sha256": "a559b9723c14ead36bff771bd20db5663cbe520b8aa583dd889476178245f18e",
+    "clock_frequency_measured": false
+  },
+  "cnn_selftest": {
+    "passed": true,
+    "status": "SRAM programming succeeded; functional PASS pattern observed",
+    "evidence": "User reported: 짧게 두 번씩 깜빡여, after successful SRAM Program of cnn_board_selftest.fs",
+    "observation_source": "user-reported onboard LED PASS indication; no optical instrument or live serial output",
+    "bitstream_sha256": "e35c6a1a0aca15ba82bc849eb414f2fa3a30ad4831bef64b6721551947a9c753",
+    "frames_passed": 4,
+    "unique_inputs": 3,
+    "run_order": ["crossing_activate", "stress_zero", "stress_white", "crossing_activate"],
+    "checked_on_board": ["raw_class", "class_result", "context_logit_q", "context_activate", "context_keep"],
+    "latency_measured": false,
+    "all_classes_tested_on_board": false
+  },
+  "initial_readback_attempts": {
+    "operation": "SRAM Program and Verify",
+    "result": "Verify Failed both with the default security bit and with security bit disabled",
+    "status_codes": ["0x00006020", "0x00002020"],
+    "resolution": "Use SRAM Program; separately observe functional LED/self-test result. The remaining readback failure cause was not conclusively established."
+  },
+  "flash_power_cycle": {
+    "passed": true,
+    "evidence": "User reported: 다시 연결해도 두 번씩 깜빡여, after removing and reconnecting power without another programming operation",
+    "observation_source": "user report of the double-pulse CNN PASS indication after power cycle",
+    "bitstream_sha256": "e35c6a1a0aca15ba82bc849eb414f2fa3a30ad4831bef64b6721551947a9c753",
+    "flash_programming_timestamp_utc": "20261031T000629Z"
+  },
+  "external_flash_written": true,
+  "camera_stream_verified": false,
+  "xiao_tang_link_verified": false,
+  "raspberry_pi_link_verified": false
+}

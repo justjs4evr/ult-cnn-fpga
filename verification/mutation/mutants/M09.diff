@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M09/rtl/ult_context_core.sv
+@@ -98,7 +98,7 @@
+         reg signed [63:0] q;
+         begin
+             q=requant64(value,bias,shift,do_relu);
+-            if(q>32767)act16=16'sh7fff;
++            if(q>32766)act16=16'sh7ffe;
+             else if(q< -32768)act16=16'sh8000;
+             else act16=q[15:0];
+         end

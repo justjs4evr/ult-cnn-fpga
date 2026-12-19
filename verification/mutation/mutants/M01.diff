@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M01/rtl/ult_context_core.sv
+@@ -38,7 +38,7 @@
+     reg signed [63:0] acc;
+     reg signed [15:0] q_legacy,q_context,q_c1,q_p1,q_c2,q_p2,q_fc1;
+     reg signed [15:0] q_w1,q_w2,q_wf1,q_wf2,q_wc;
+-    wire signed [31:0] product = a*w;
++    wire signed [31:0] product = (a*w) ^ ((stage==0) ? 32'sh4000 : 32'sd0);
+     wire signed [63:0] total = acc + {{32{product[31]}},product};
+     wire [31:0] input_q = (pixel_data * (32'd1<<`ACT_FRAC) + 32'd127)/32'd255;
+     integer row, col, channel, in_channel, ky, kx, dim, area, addr, weight_addr;

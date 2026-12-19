@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M14/rtl/ult_context_core.sv
+@@ -45,7 +45,7 @@
+     integer last_o, last_k, shift_bits, out_channel;
+     reg input_inside;
+     wire signed [15:0] pooled_value = (k==0 || a>pool_max) ? a : pool_max;
+-    wire [2:0] arg_final = logits[arg_i]>best ? arg_i[2:0] : best_id;
++    wire [2:0] arg_final = logits[arg_i]>=best ? arg_i[2:0] : best_id;
+     wire signed [63:0] context_q64 = requant64(total, context_b[0], `CONTEXT_SHIFT, 1'b0);
+ 
+     initial begin

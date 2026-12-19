@@ -1,0 +1,58 @@
+*** GOWIN Tcl Command Line Console  *** 
+current device: GW2AR-18C  GW2AR-LV18QN88C8/I7
+add new file: "rtl/clock_20m.v"
+add new file: "rtl/board_reset.v"
+add new file: "rtl/led_bringup.v"
+add new file: "rtl/ult_context_core.sv"
+add new file: "rtl/selftest_engine.sv"
+add new file: "rtl/cnn_board_selftest.sv"
+add new file: "constraints/board.cst"
+add new file: "constraints/board.sdc"
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\clock_20m.v'
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\board_reset.v'
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\led_bringup.v'
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\ult_context_core.sv'
+Analyzing included file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\quant_config.vh'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\ult_context_core.sv":5)
+Back to file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\ult_context_core.sv'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\ult_context_core.sv":5)
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv'
+Analyzing included file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\quant_config.vh'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv":2)
+Back to file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv":2)
+Analyzing included file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\expected_vectors.vh'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv":3)
+Back to file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\selftest_engine.sv":3)
+Analyzing Verilog file 'C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\cnn_board_selftest.sv'
+Compiling module 'led_bringup'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\led_bringup.v":3)
+Compiling module 'clock_20m'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\clock_20m.v":3)
+Compiling module 'board_reset'("C:\AICAR\ULT_CNN\fpga_board_test_20261031\rtl\board_reset.v":3)
+NOTE  (EX0101) : Current top module is "led_bringup"
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+[95%] Generate netlist file "C:\AICAR\ULT_CNN\fpga_board_test_20261031\impl\gwsynthesis\led_bringup.vg" completed
+[100%] Generate report file "C:\AICAR\ULT_CNN\fpga_board_test_20261031\impl\gwsynthesis\led_bringup_syn.rpt.html" completed
+GowinSynthesis finish
+Reading netlist file: "C:\AICAR\ULT_CNN\fpga_board_test_20261031\impl\gwsynthesis\led_bringup.vg"
+Parsing netlist file "C:\AICAR\ULT_CNN\fpga_board_test_20261031\impl\gwsynthesis\led_bringup.vg" completed
+Processing netlist completed
+Reading constraint file: "C:\AICAR\ULT_CNN\fpga_board_test_20261031\constraints\board.cst"
+ERROR  (CT1130) : "C:\AICAR\ULT_CNN\fpga_board_test_20261031\constraints\board.cst":8 | Illegal PLL location 'PLL_L[0]'
+Physical Constraint parsed completed with errors
+alog error: failed to open log file: 'C:/Users/<USER>/AppData/Local/GowinSemi/IDE/cache/sh.log'
+
+    while executing
+"run all"
+    (file "C:\AICAR\ULT_CNN\fpga_board_test_20261031\build.tcl" line 17)

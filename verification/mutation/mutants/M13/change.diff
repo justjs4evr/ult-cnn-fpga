@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M13/rtl/ult_context_core.sv
+@@ -207,7 +207,7 @@
+                 end
+                 DONE:begin
+                     context_activate<=(context_logit_q>=`CONTEXT_ACTIVATE_Q);
+-                    context_keep<=(context_logit_q>=`CONTEXT_KEEP_Q);
++                    context_keep<=(context_logit_q>`CONTEXT_KEEP_Q);
+                     class_result<=(context_logit_q>=`CONTEXT_ACTIVATE_Q)?3'd5:raw_class;
+                     result_valid<=1;state<=IDLE;
+                 end

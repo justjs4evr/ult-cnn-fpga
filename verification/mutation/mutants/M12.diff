@@ -1,0 +1,11 @@
+--- baseline/rtl/ult_context_core.sv
++++ M12/rtl/ult_context_core.sv
+@@ -198,7 +198,7 @@
+                         end else begin o<=o+14'd1;state<=POOL_READ;end
+                     end else begin pool_max<=pooled_value;k<=k+11'd1;state<=POOL_READ;end
+                 end
+-                ARG_INIT:begin arg_i<=0;best<=16'sh8000;best_id<=0;state<=ARG;end
++                ARG_INIT:begin best<=16'sh8000;best_id<=0;state<=ARG;end
+                 ARG:begin
+                     if(logits[arg_i]>best)begin best<=logits[arg_i];best_id<=arg_i[2:0];end
+                     if(arg_i==5)begin

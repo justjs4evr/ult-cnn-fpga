@@ -1,0 +1,19 @@
+Validated 32/4569
+Validated 288/4569
+Validated 544/4569
+Validated 800/4569
+Validated 1056/4569
+Validated 1312/4569
+Validated 1568/4569
+Validated 1824/4569
+Validated 2080/4569
+Validated 2336/4569
+Validated 2592/4569
+Validated 2848/4569
+Validated 3104/4569
+Validated 3360/4569
+Validated 3616/4569
+Validated 3872/4569
+Validated 4128/4569
+Validated 4384/4569
+{"groups": {"historical_test": {"images": 2406, "raw_class_matches": 2342, "final_class_matches": 2342, "activate_matches": 2406, "keep_matches": 2406, "max_context_logit_error": 6.767095685005188, "float_accuracy": 0.8541147132169576, "integer_accuracy": 0.8366583541147132}, "augmented_context_test": {"images": 560, "raw_class_matches": 559, "final_class_matches": 560, "activate_matches": 560, "keep_matches": 560, "max_context_logit_error": 0.01966714859008789}, "fresh_context_test": {"images": 560, "raw_class_matches": 558, "final_class_matches": 560, "activate_matches": 560, "keep_matches": 560, "max_context_logit_error": 0.016891002655029297}, "normal_route_replay": {"images": 990, "raw_class_matches": 984, "final_class_matches": 985, "activate_matches": 990, "keep_matches": 990, "max_context_logit_error": 0.02098846435546875}, "actual_controller_jpeg_replay": {"images": 53, "raw_class_matches": 53, "final_class_matches": 53, "activate_matches": 53, "keep_matches": 53, "max_context_logit_error": 0.01833343505859375}}, "saturation": {"legacy_conv1_saturated": 0, "legacy_conv2_saturated": 782, "fc1_saturated": 1651, "fc2_saturated": 140, "context_conv1_saturated": 0, "context_conv2_saturated": 52959, "context_head_saturated": 0}, "vectors": 8}
