@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+title: "ULT-CNN FPGA Accelerator: RTL, integer reference, testbenches and verification evidence"
+type: software
+authors:
+  - family-names: Choi
+    given-names: Doyoun
+    affiliation: Korean Minjok Leadership Academy
+version: v1.0-mcsoc2027
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/justjs4evr/ult-cnn-fpga"
+keywords:
+  - LLM-aided hardware design
+  - RTL verification
+  - FPGA
+  - CNN accelerator
+  - autonomous vehicle
+abstract: >-
+  LLM-generated Verilog inference datapath of a 2,977-parameter dual-input lane CNN on a Sipeed Tang Nano 20K
+  (Gowin GW2AR-18C), with the integer reference, testbenches, firmware, host code and the verification evidence
+  for the paper "From LLM-Generated RTL to a Moving Vehicle" (submitted to IEEE MCSoC 2027).
+preferred-citation:
+  type: conference-paper
+  title: "From LLM-Generated RTL to a Moving Vehicle: Staged Verification of a Low-Cost FPGA CNN Accelerator for Host-CPU Offload"
+  authors:
+    - family-names: Choi
+      given-names: Doyoun
+      affiliation: Korean Minjok Leadership Academy
+  year: 2027
+  notes: "Submitted to IEEE MCSoC 2027"
