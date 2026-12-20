@@ -7,7 +7,7 @@ authors:
     given-names: Doyoun
     affiliation: Korean Minjok Leadership Academy
 version: v1.2-ksef2027
-doi: 10.5281/zenodo.25409737
+doi: 10.5281/zenodo.25433654
 date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/justjs4evr/ult-cnn-fpga"
