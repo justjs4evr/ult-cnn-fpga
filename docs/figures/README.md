@@ -1,19 +1,21 @@
 # Figures
 
-Figures 1–6 of the MCSoC 2027 submission (paper v12), copied unchanged from `figs/` of the paper's LaTeX bundle
-(`MCSoC2027_FPGA_CNN_LaTeX_v12.zip`). Their sources are in [`sources/`](sources): Python/matplotlib
-(`python/`, shared style in `common.py`) and TikZ (`tikz/`, shared style in `common_en.tex`).
-`sources/python/fig_preproc_en.py` reads a raw OV3660 frame (`im-003.png`) that is not part of the bundle.
-Fig. 7 (vehicle and track photographs) is not included.
+Figures 1–10 of the KSEF 2027 paper (v24, Korean labels), copied unchanged from its LaTeX bundle (`figs_v/`, `figs/`).
+TikZ sources are in [`sources/`](sources) (shared style in `common.tex`; build with `xelatex fig_<name>.tex`).
+The board photograph in Fig. 3 is from Sipeed's official pin diagram and is not covered by this repository's license.
 
-| Paper v12 | File | SHA-256 | Source | Replaces (2026-11-01 figure, removed) |
-|---|---|---|---|---|
-| Fig. 1 System overview | [`fig_system_en.pdf`](fig_system_en.pdf) | `2274a880…6b10` | `python/fig_system_en.py` | — (new) |
-| Fig. 2 Preprocessing | [`fig_preproc_en.pdf`](fig_preproc_en.pdf) | `4e8f87a5…f13f` | `python/fig_preproc_en.py` | `preprocess.pdf/.svg`, `camera.png`, `steering16.png`, `context64.png` |
-| Fig. 3 Design and verification flow | [`fig_process_en.pdf`](fig_process_en.pdf) | `82aa7144…0de9` | `tikz/fig_process_en.tex` | — (new) |
-| Fig. 4 Accelerator datapath | [`fig_accel_en.pdf`](fig_accel_en.pdf) | `890b9b76…8f3c` | `tikz/fig_accel_en.tex` | `architecture.pdf/.svg`, `fsm.pdf/.svg` |
-| Fig. 5 Confusion matrix | [`fig_confusion_en.pdf`](fig_confusion_en.pdf) | `191dcecc…1dd1` | `python/fig_confusion_en.py` | `confusion.pdf/.svg` |
-| Fig. 6 Latency breakdown | [`fig_latency_en.pdf`](fig_latency_en.pdf) | `05ae7aa5…4400` | `tikz/fig_latency_en.tex` | `intervals.pdf/.svg` |
-| — | — | — | — | `cpu_comparison.pdf/.svg`, `resources.pdf/.svg` (not in v12; data in Table VII and the Key results table of the top-level README) |
+| Figure | Content | File |
+|---|---|---|
+| Fig. 1 | Design and verification flow | [`fig_process.pdf`](fig_process.pdf) |
+| Fig. 2 | System overview | [`fig_system.pdf`](fig_system.pdf) |
+| Fig. 3 | Tang Nano 20K pins and GW2AR placement | [`fig_board.pdf`](fig_board.pdf) |
+| Fig. 4 | Webots track and camera view | [`photo1_track.png`](photo1_track.png), [`photo1_cam.png`](photo1_cam.png) |
+| Fig. 5 | Preprocessing | [`fig_preproc.pdf`](fig_preproc.pdf) |
+| Fig. 6 | Accelerator datapath | [`fig_accel.pdf`](fig_accel.pdf) |
+| Fig. 7 | Frame processing sequence (FSM) | [`fig_fsm.pdf`](fig_fsm.pdf) |
+| Fig. 8 | Confusion matrix | [`fig_confusion.pdf`](fig_confusion.pdf) |
+| Fig. 9 | Latency by measured interval | [`fig_latency.pdf`](fig_latency.pdf) |
+| Fig. 10 | Vehicle and physical track | [`photo2_car.png`](photo2_car.png), [`photo2_track.png`](photo2_track.png) |
 
-Full hashes are in [`../PROVENANCE.md`](../PROVENANCE.md). The removed figures remain in the git history (commit `4a1d95c`).
+The English figures of the MCSoC 2027 submission (v12) that were here before remain in release [`v1.1-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/tree/v1.1-mcsoc2027/docs/figures).
+Full hashes are in [`../PROVENANCE.md`](../PROVENANCE.md).

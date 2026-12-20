@@ -1,0 +1,25 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  hb/.style={box,draw=host,fill=hostL,minimum width=#1,minimum height=9.5mm,inner sep=0.6mm},
+  hb/.default=23.5mm,
+  fb/.style={hb=#1,draw=fpga,fill=fpgaL},
+  fb/.default=23.5mm]
+\node[hb=20mm] (camA) at (10,0)  {객체용 카메라 A\\Pi CSI 입력};
+\node[hb] (pi)   at (63,0)  {Raspberry Pi 3B+\\YOLO와 판단·제어};
+\node[hb=20mm] (camB) at (10,-18) {차선용 OV3660\\카메라 B 영상};
+\node[hb] (xiao) at (36.25,-18)  {XIAO ESP32S3\\취득과 두 입력 전처리};
+\node[fb] (tang) at (63,-18) {\textbf{Tang Nano 20K}\\CNN 장면 추론};
+\node[hb] (car)  at (36.25,-36)  {4륜 로봇 차량\\분류 결과의 응용};
+\node[hb] (uno)  at (63,-36) {UNO와 PCA9685\\명령 검증과 모터 출력};
+\draw[data,ink] (camA) -- (pi) node[midway,above=0.4mm,font=\fB] {객체 인식용 영상};
+\draw[data,ink] (camB) -- (xiao);
+\draw[data,fpga] (xiao) -- (tang);
+\draw[data,fpga] (tang) -- (pi) node[midway,left=0.5mm,font=\fB,fpga] {36바이트};
+\node[font=\fB,fpga,anchor=north] at (49.6,-23.6) {4,352바이트·UART 460,800 bps};
+\draw[data,ink] (pi.east) -- ++(2.6,0) |- (uno.east);
+\node[font=\fB,rotate=90,anchor=south] at ($(pi.east)+(2.9,-18)$) {USB};
+\draw[data,ink] (uno) -- (car);
+\end{tikzpicture}
+\end{document}

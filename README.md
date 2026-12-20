@@ -1,12 +1,12 @@
 # ULT-CNN FPGA Accelerator
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25410341.svg)](https://doi.org/10.5281/zenodo.25410341)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25409737.svg)](https://doi.org/10.5281/zenodo.25409737)
 
 **LLM-assisted RTL design of a CNN inference accelerator on a low-cost FPGA (Sipeed Tang Nano 20K), deployed on a small autonomous vehicle to offload lane-scene inference from a Raspberry Pi.**
 
 A 2,977-parameter dual-input CNN ("ULT CNN", the *dual-input lane CNN* in the paper) classifies the lane scene into six driving actions plus an intersection score. Its complete integer inference datapath runs in on-chip memory of a Gowin GW2AR-18C FPGA, receives preprocessed camera frames from a XIAO ESP32S3 over UART, and returns a 36-byte result packet to the Raspberry Pi 3B+, which drives the motors through an Arduino UNO. Correctness is established in six stages, each checked against its own oracle, plus a synthesis/placement build gate on every build: float model, integer reference validated against the float model, RTL simulation, board replay, live camera link, and the vehicle.
 
-> **LLM disclosure.** OpenAI Codex (model gpt-6.1-sol, Oct 2026) generated the RTL, integer reference, testbenches and host code under the author's direction; LLMs were also used to draft and edit the paper. The author verified every reported value against the logs.
+> **LLM disclosure.** See [Use of generative AI](#use-of-generative-ai-생성형-ai-활용-범위).
 
 ---
 
@@ -28,7 +28,7 @@ A 2,977-parameter dual-input CNN ("ULT CNN", the *dual-input lane CNN* in the pa
 * **Accelerator** – one shared 16×16-bit MAC and one activation memory serve the steering path and then the context path; signed 16-bit weights/activations with per-layer Q-formats, 64-bit accumulator, 2,977 parameters stored as ten `$readmemh` files in block RAM. A frame always takes exactly 632,216 cycles (31.611 ms at 20 MHz).
 * **Link** – stop-and-wait UART 8N1 frames (460,800 bps): 16-byte header + 4,352 bytes of image data + CRC16 (4,370 B). The FPGA returns each result packet to the XIAO on a second UART line (Tang pin 74), which closes the stop-and-wait handshake, and sends the same packet to the Pi over the board's USB serial bridge (pin 69). The 36-byte result carries frame ID, timestamp, cycle count, model ID, raw class, context flags, 32-bit context score and CRC16.
 
-Figures (paper v12, Figs. 1–6): [`docs/figures/`](docs/figures/README.md) (system overview, preprocessing, design and verification flow, accelerator datapath, confusion matrix, latency breakdown).
+Figures (KSEF 2027 paper v24, Figs. 1–10, Korean labels): [`docs/figures/`](docs/figures/README.md) (design and verification flow, system overview, board and placement, Webots track, preprocessing, accelerator datapath, control sequence, confusion matrix, latency, vehicle). Table numbers in this README refer to the MCSoC 2027 submission (v12).
 
 ## Key results
 
@@ -181,7 +181,7 @@ The training dataset (23,948 Webots images in six classes, hand-labelled, split 
 
 ## Citation
 
-The version referenced by the paper is archived on Zenodo as [`v1.1-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.1-mcsoc2027), DOI [10.5281/zenodo.25410341](https://doi.org/10.5281/zenodo.25410341); the earlier `v1.0-mcsoc2027` (without the defect and fault-injection evidence) is [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738) (all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737)).
+The current version is [`v1.2-ksef2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.2-ksef2027) (KSEF 2027 figures and generative-AI disclosure); DOI for all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737). Earlier: `v1.1-mcsoc2027` [10.5281/zenodo.25410341](https://doi.org/10.5281/zenodo.25410341), `v1.0-mcsoc2027` [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738).
 
 The accompanying paper (submitted to IEEE MCSoC 2027):
 
@@ -194,10 +194,16 @@ The accompanying paper (submitted to IEEE MCSoC 2027):
 }
 ```
 
+## Use of generative AI (생성형 AI 활용 범위)
+
+본 연구의 주제인 LLM 기반 하드웨어 설계·검증을 수행하기 위해, FPGA 추론 회로의 RTL 설계와 수정에는 OpenAI Codex를 주로 사용하였으며, 고정소수점 변환 스크립트, Verilog RTL, 검증·수신·구동 코드의 작성과 수정, 시험 실행과 기록 해석, 변이 시험의 결함 적용에 LLM을 활용하였다. 연구자는 차량의 기능과 이식할 모델을 정의하고 도로 사진의 라벨을 전수 검수했으며, 하드웨어 배선·전원 조작과 LED·차량 주행 관찰을 직접 수행하고, 생성된 모든 코드와 산출 수치를 실행 기록과 대조하여 최종 검증하였다.
+
+To carry out the subject of this study, LLM-based hardware design and verification, OpenAI Codex (model gpt-6.1-sol, Oct 2026) was the main tool for designing and revising the RTL of the FPGA inference circuit. LLMs were used to write and revise the fixed-point conversion scripts, Verilog RTL, and verification, receiver and driving code; to run tests and interpret their records; and to apply the faults in the mutation test. The author defined the vehicle's functions and the model to be ported, reviewed the labels of all road images, personally carried out the hardware wiring and power operation and the observation of the LEDs and vehicle driving, and performed the final verification of all generated code and reported values against the execution records.
+
 ## License
 
 Released under the [MIT License](LICENSE). Third-party components keep their own licenses.
 
 ## Acknowledgment
 
-OpenAI Codex (model gpt-6.1-sol, Oct 2026) generated the RTL, integer reference, testbenches and host code under the author's direction; LLMs were also used to draft and edit the paper. The author verified every reported value against the logs. Third-party components: [pyserial](https://github.com/pyserial/pyserial) (BSD-3-Clause, installed via pip), Adafruit PWM Servo Driver library, ESP32 camera driver, YOLOv5n (Ultralytics), Webots.
+Third-party components: [pyserial](https://github.com/pyserial/pyserial) (BSD-3-Clause, installed via pip), Adafruit PWM Servo Driver library, ESP32 camera driver, YOLOv5n (Ultralytics), Webots.

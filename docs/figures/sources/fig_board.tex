@@ -1,0 +1,52 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\definecolor{dotb}{HTML}{93B8CB}
+\definecolor{dotp}{HTML}{A99BBB}
+\definecolor{grid}{HTML}{C9D1D8}
+\begin{document}
+\begin{tikzpicture}[x=0.074mm,y=-0.074mm]
+% ================= 왼쪽: 보드 =================
+\node[anchor=west,ink,font=\fT] at (25,30) {(a) Tang Nano 20K 보드};
+\node[anchor=north west,inner sep=0] at (20,115) {\includegraphics[width=315\dimexpr0.074mm\relax]{board_photo.png}};
+% 핀 73, 74 지시선
+\draw[fpga,line width=0.7pt] (46,183) -- (345,183) -- (345,142) -- (378,142);
+\draw[fpga,line width=0.7pt] (46,218) -- (345,218) -- (345,208) -- (378,208);
+\fill[fpga,draw=white,line width=0.4pt] (46,183) circle (10);
+\fill[fpga,draw=white,line width=0.4pt] (46,218) circle (10);
+\node[anchor=west,fpga,font=\fH] at (385,142) {73\enspace 영상 UART RX};
+\node[anchor=west,fpga,font=\fH] at (385,208) {74\enspace 응답 UART TX};
+\node[anchor=west,ink,font=\fB,align=left] at (387,326) {핀 69\enspace USB 관찰 출력\\[0.6mm]핀 4\enspace\enspace 27 MHz 입력\\[0.6mm]핀 18\enspace 상태 LED};
+% FPGA 패키지
+\draw[fpga,line width=0.8pt,rounded corners=0.6mm] (118,243) rectangle (270,388);
+\draw[data,fpga] (270,316) -- (362,316) -- (362,446) -- (765,446);
+\node[anchor=west,fpga,font=\fH] at (387,478) {FPGA 패키지};
+\node[anchor=north west,ink,font=\fB,align=left] at (387,500) {GW2AR-LV18\\QN88};
+\node[anchor=west,host,font=\fB] at (30,960) {사진: Sipeed 공식 핀 그림};
+% ================= 오른쪽: 배치도 =================
+\node[anchor=west,ink,font=\fT] at (790,30) {(b) GW2AR-18C 내부 배치};
+\node[anchor=west,host,font=\fB] at (790,77) {최종 타이밍 보고서에 나타난 위치};
+% 격자
+\foreach \x in {940,1061,1183} \draw[rule!70,line width=0.4pt] (\x,140) -- (\x,850);
+\foreach \y/\l in {207/R10,355/R19,504/R28,653/R37,802/R46}{
+  \draw[rule,line width=0.4pt] (822,\y) -- (1565,\y);
+  \node[anchor=east,host,font=\fB] at (810,\y) {\l};}
+\draw[host,line width=0.5pt] (820,140) rectangle (1243,850);
+\foreach \x/\l in {820/C10,940/C20,1061/C30,1183/C40} \node[anchor=north,host,font=\fB] at (\x,866) {\l};
+\input{board_dots.tex}
+% 강조 지점
+\fill[fpga] (989,339) circle (12);
+\fill[ink] (904,538) circle (12);
+\fill[host] (1171,703) circle (12);
+\node[fpga,font=\fH,fill=white,fill opacity=0.75,text opacity=1,inner sep=0.3mm] at (1017,299) {k 인덱스};
+\node[ink,font=\fH,fill=white,fill opacity=0.75,text opacity=1,inner sep=0.3mm] at (976,504) {누산 캐리};
+\node[host,font=\fH] at (1065,742) {UART RX FF};
+% 범례: 전용 블록
+\foreach \y/\c/\m/\a/\b in {207/fpga/rectangle/{BSRAM [4]}/{Conv1 특징맵},355/ink/regular polygon/{DSP [2][A]}/{코어 DSP 표본},504/fpga/rectangle/{BSRAM [3]\textasciitilde[10]}/{보고서 관측 위치},653/ink/regular polygon/{DSP [2][A]}/{CNN 곱셈 결과},802/fpga/rectangle/{BSRAM [9], [14]}/{Conv2·수신 버퍼}}{
+  \node[\m,regular polygon sides=3,fill=\c,inner sep=0,minimum size=2.2mm] at (1284,\y-10) {};
+  \node[anchor=west,\c,font=\fH,fill=white,inner sep=0.4mm] at (1300,\y-19) {\a};
+  \node[anchor=west,ink,font=\fB,fill=white,inner sep=0.4mm] at (1300,\y+27) {\b};}
+\node[anchor=north,ink,font=\fB] at (1030,910) {로직 좌표 R/C, 옅은 점은 경로 표본};
+\node[anchor=north,ink,font=\fB] at (1450,910) {전용 블록 행과 슬롯};
+\node[anchor=north,host,font=\fB] at (1140,958) {슬롯 번호는 로직 열 C와 별개이며 축척을 따르지 않음};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+% #1 x, #2 y, #3 fill, #4 title, #5 line1, #6 line2
+\newcommand{\st}[6]{\draw[box,draw=fpga,fill=#3] (#1,#2) rectangle ++(39.5,-13.6);
+ \node[anchor=north west,align=left,inner sep=0,font=\fB] at ($(#1,#2)+(2,-1.6)$) {{\fH\color{fpga}#4}\\[0.7mm]#5\\#6};}
+\st{0}{0}{fpgaL}{입력 적재}{IDLE → LOAD}{16×16 영상과 64×64 영상 저장}
+\st{0}{-17.6}{fpgaL}{조향 특징 추출}{Conv1\,→\,Pool1\,→\,Conv2\,→\,Pool2}{16×16 입력 사용}
+\st{0}{-35.2}{fpgaL}{조향 클래스 선택}{FC1\,→\,FC2\,→\,argmax}{6개 점수 중 최댓값의 번호 저장}
+\st{44}{-35.2}{white}{문맥 특징 추출}{Conv1\,→\,Pool1\,→\,Conv2\,→\,Pool2}{64×64 입력으로 공유 회로 재사용}
+\st{44}{-17.6}{white}{문맥 점수 계산}{문맥 출력층의 곱셈·누산}{32비트 문맥 점수 저장}
+\st{44}{0}{white}{판정 완료}{DONE → IDLE}{임계값 판정과 결과 유효 신호 출력}
+\draw[data,ink] (19.75,-13.6) -- (19.75,-17.6);
+\draw[data,ink] (19.75,-31.2) -- (19.75,-35.2);
+\draw[data,ink] (39.5,-42) -- (44,-42);
+\draw[data,ink] (63.75,-35.2) -- (63.75,-31.2);
+\draw[data,ink] (63.75,-17.6) -- (63.75,-13.6);
+\node[anchor=north west,font=\fB,host] at (0,-50.4) {\tikz\draw[box,draw=fpga,fill=fpgaL] (0,0) rectangle (3mm,2mm);\ 조향 경로\quad \tikz\draw[box,draw=fpga,fill=white] (0,0) rectangle (3mm,2mm);\ 문맥 경로};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=0.0881mm,y=-0.0881mm,
+  blk/.style={draw=#1,line width=0.8pt,align=center,inner sep=0.5mm},
+  ar/.style={-{Stealth[length=2mm,width=1.6mm]},line width=0.9pt},
+  ]
+% 제목
+%\node[anchor=west,black!90,font=\bfseries\fs{8}{9.6}] at (28,34) {입력 영상에서 출력까지 지나가는 길};
+% FPGA 패키지 외곽 + 핀
+\foreach \x in {310,359,408,457,506,555,604,653,702,751,800,849,898,947,996,1045,1094,1143,1192,1241,1290}{
+  \draw[fpga,line width=0.6pt] (\x,150) -- (\x,162); \draw[fpga,line width=0.6pt] (\x,768) -- (\x,780);}
+\foreach \y in {212,254,296,338,380,422,464,506,548,590,632,674,716}{
+  \draw[fpga,line width=0.6pt] (230,\y) -- (244,\y); \draw[fpga,line width=0.6pt] (1348,\y) -- (1362,\y);}
+\draw[group,draw=fpga,fill=fpgaL] (240,158) rectangle (1352,772);
+\node[fpga,font=\fT] at (798,189) {FPGA 안의 추론 회로};
+% XIAO 입력 아이콘
+\node[ink,font=\fH] at (117,243) {XIAO 입력};
+\foreach \i in {0,...,3}\foreach \j in {0,...,3}{
+  \pgfmathsetmacro{\v}{mod(\i*7+\j*3+\i*\j,5)<2?55:18}
+  \fill[host!\v] (62+\i*26,268+\j*26) rectangle ++(23,23);}
+\node[ink,font=\fB] at (115,401) {16×16 조향};
+\foreach \i in {0,...,4}\foreach \j in {0,...,4}{
+  \pgfmathsetmacro{\v}{mod(\i*5+\j*2+\i*\j,4)<1?55:18}
+  \fill[host!\v] (57+\i*23,470+\j*23) rectangle ++(20.5,20.5);}
+\node[ink,font=\fB] at (113,616) {64×64 문맥};
+\node[host,font=\fB] at (117,686) {UART};
+\draw[fpga,line width=0.7pt] (170,328) -- (200,328) -- (200,528) -- (178,528);
+\fill[fpga] (200,352) circle (6);
+\draw[data,fpga] (200,352) -- (274,352);
+% 블록
+\newcommand{\blk}[7]{\draw[box,draw=#5,fill=#6] (#1,#2) rectangle (#3,#4); \node[align=center,inner sep=0] at ({(#1+#3)/2},{(#2+#4)/2}) {#7};}
+\blk{275}{281}{515}{421}{fpga}{white}{\textcolor{fpga}{\fH 수신과 CRC}\\[0.6mm]{\fB 영상 버퍼}}
+\blk{551}{281}{793}{421}{fpga}{white}{\textcolor{fpga}{\fH 활성값 RAM}\\[0.6mm]{\fB 입력·특징맵}}
+\blk{832}{281}{1073}{421}{fpga,line width=1pt}{white}{\textcolor{fpga}{\fH 공유 MAC}\\[0.6mm]{\fB 16비트 × 16비트}}
+\blk{1109}{281}{1321}{421}{fpga}{white}{\textcolor{fpga}{\fH 후처리}\\[0.4mm]{\fB 반올림·ReLU}\\[0.2mm]{\fB 최대 풀링}}
+\blk{551}{506}{793}{630}{fpga}{white}{\textcolor{fpga}{\fH 가중치·편향}\\[0.6mm]{\fB 파라미터 2,977개}}
+\blk{274}{597}{515}{731}{ink}{hostL}{\textcolor{ink}{\fH FSM과 주소}\\[0.6mm]{\fB 읽기·계산·쓰기}}
+\blk{1109}{506}{1321}{672}{fpga}{white}{\textcolor{fpga}{\fH 분류·문맥}\\[0.4mm]{\fB argmax·임계값}\\[0.2mm]{\fB 패킷 생성}}
+\blk{1393}{490}{1580}{646}{host}{hostL}{\textcolor{ink}{\fH 조향 클래스}\\[0.6mm]{\fB 문맥 점수}}
+\node[ink,font=\fH] at (1478,413) {Pi로 출력(USB)};
+\node[host,font=\fB] at (1485,677) {36바이트};
+% 데이터 화살표
+\draw[data,fpga] (515,351) -- (551,351); \node[fpga,font=\fB] at (531,266) {Q11};
+\draw[data,fpga] (793,351) -- (832,351);
+\draw[data,fpga] (1073,351) -- (1109,351);
+\draw[mem,ink] (1215,281) -- (1215,245) -- (672,245) -- (672,281);
+\node[ink,font=\fB,fill=fpgaL,inner sep=0.3mm] at (953,226) {중간 결과를 저장하고 다음 층에서 읽음};
+\draw[mem,ink] (793,568) -- (937,568) -- (937,421);
+\node[ink,font=\fB] at (868,545) {가중치};
+\draw[data,fpga] (1215,421) -- (1215,506);
+\draw[data,fpga] (1321,590) -- (1393,590);
+\draw[data,fpga] (1180,672) -- (1180,750) -- (40,750);
+\node[ink,font=\fH,anchor=west] at (30,790) {XIAO로 응답};
+% 제어 (점선)
+\draw[ctl] (515,665) -- (663,665) -- (663,630);
+\draw[ctl] (515,694) -- (1015,694) -- (1015,421);
+% 범례
+\draw[data,fpga] (40,838) -- (112,838); \node[anchor=west,font=\fB] at (128,838) {영상·결과};
+\draw[mem,ink] (362,838) -- (434,838); \node[anchor=west,font=\fB] at (450,838) {메모리};
+\draw[ctl] (660,838) -- (732,838); \node[anchor=west,font=\fB] at (748,838) {회로 제어};
+\node[anchor=east,host,font=\fB] at (1570,838) {조향 경로 → 문맥 경로 순서로 같은 연산기 사용};
+\end{tikzpicture}
+\end{document}

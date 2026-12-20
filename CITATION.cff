@@ -6,9 +6,9 @@ authors:
   - family-names: Choi
     given-names: Doyoun
     affiliation: Korean Minjok Leadership Academy
-version: v1.1-mcsoc2027
-doi: 10.5281/zenodo.25410341
-date-released: 2026-12-19
+version: v1.2-ksef2027
+doi: 10.5281/zenodo.25409737
+date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/justjs4evr/ult-cnn-fpga"
 keywords:
@@ -21,6 +21,9 @@ abstract: >-
   LLM-generated Verilog inference datapath of a 2,977-parameter dual-input lane CNN on a Sipeed Tang Nano 20K
   (Gowin GW2AR-18C), with the integer reference, testbenches, firmware, host code and the verification evidence
   for the paper "From LLM-Generated RTL to a Moving Vehicle" (submitted to IEEE MCSoC 2027).
+  This version carries the figures and the generative-AI disclosure of the KSEF 2027 paper.
+  Use of generative AI: To carry out the subject of this study, LLM-based hardware design and verification, OpenAI Codex (model gpt-6.1-sol, Oct 2026) was the main tool for designing and revising the RTL of the FPGA inference circuit. LLMs were used to write and revise the fixed-point conversion scripts, Verilog RTL, and verification, receiver and driving code; to run tests and interpret their records; and to apply the faults in the mutation test. The author defined the vehicle's functions and the model to be ported, reviewed the labels of all road images, personally carried out the hardware wiring and power operation and the observation of the LEDs and vehicle driving, and performed the final verification of all generated code and reported values against the execution records.
+  생성형 AI 활용 범위: 본 연구의 주제인 LLM 기반 하드웨어 설계·검증을 수행하기 위해, FPGA 추론 회로의 RTL 설계와 수정에는 OpenAI Codex를 주로 사용하였으며, 고정소수점 변환 스크립트, Verilog RTL, 검증·수신·구동 코드의 작성과 수정, 시험 실행과 기록 해석, 변이 시험의 결함 적용에 LLM을 활용하였다. 연구자는 차량의 기능과 이식할 모델을 정의하고 도로 사진의 라벨을 전수 검수했으며, 하드웨어 배선·전원 조작과 LED·차량 주행 관찰을 직접 수행하고, 생성된 모든 코드와 산출 수치를 실행 기록과 대조하여 최종 검증하였다.
 preferred-citation:
   type: conference-paper
   title: "From LLM-Generated RTL to a Moving Vehicle: Staged Verification of a Low-Cost FPGA CNN Accelerator for Host-CPU Offload"

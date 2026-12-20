@@ -54,18 +54,24 @@ After these changes: `verification/verify_rtl.py` reproduced **26/26 PASS, 632,2
 * The README round-trip row (128.723 ms, as in the paper) cites `results/direct_link_20261031/direct_stage_status.json` (`direct_UART_round_trip_us.mean = 128723.2`).
 * The direct-link run included here (`20261031_102155_709187`) has a 5-frame mean round trip of 128.692 ms; `direct_stage_status.json` records a separate 5-frame measurement with mean 128.723 ms (min 128.309, max 129.119 ms).
 
-## Paper figures (added 2026-12-19)
+## Paper figures (replaced 2026-12-20)
 
-`docs/figures/` was replaced with Figs. 1–6 of paper v12, copied unchanged from `figs/` of `MCSoC2027_FPGA_CNN_LaTeX_v12.zip`, with their sources from `figure_sources/` (only those of the six figures; `fig_fsm_en.tex` is not used in v12 and was not copied).
+`docs/figures/` holds Figs. 1–10 of the KSEF 2027 paper (v24), copied unchanged from `figs_v/` and `figs/` of its LaTeX bundle, with sources from `figure_sources/`. They replace the MCSoC 2027 v12 figures, which remain in tag `v1.1-mcsoc2027`.
 
 | File | SHA-256 |
 |---|---|
-| `docs/figures/fig_system_en.pdf` | `2274a8800a9ccf009ec192382e2dc1212133366c36ab5d0c2c2648b99da86b10` |
-| `docs/figures/fig_preproc_en.pdf` | `4e8f87a528c381d6204f809249135f0ba6fe795b891656ce820eb644233cf13f` |
-| `docs/figures/fig_process_en.pdf` | `82aa7144fdb8bdb0146c3e0a4152c4fc0887a39338460b2b47e1fe9d2ba70de9` |
-| `docs/figures/fig_accel_en.pdf` | `890b9b76ff2cdbd53886dbd1cb3e44e9cc1d9862502b58efcd734dc1b3938f3c` |
-| `docs/figures/fig_confusion_en.pdf` | `191dcecc5671611a117f2a92c1216f620a655ba3a203085a9c5a8764ef1e1dd1` |
-| `docs/figures/fig_latency_en.pdf` | `05ae7aa5f7b2d5cbd3e7a5361ade336fe4e921249428168c823df8d81f6a4400` |
+| `docs/figures/fig_process.pdf` | `a123602132cdc56e39aeed2d7c34aed3a0dbf67ed7a54b5e236c1c41a73bf081` |
+| `docs/figures/fig_system.pdf` | `d82a9064b1fad70ee808495b877ad1376ce8d7568f75804a143a7c18b46f116d` |
+| `docs/figures/fig_board.pdf` | `5750446c2cc3d51f6596690b1127147857d51a598cc032db357f931942ee67ab` |
+| `docs/figures/photo1_track.png` | `9e9448614a8566cb7586f18f6da3aa392b071fba4f8550eea3c74287a5ebb0f3` |
+| `docs/figures/photo1_cam.png` | `57d3d01cecd111024ea6e655866fc5f288a5801bcc39c5daf794da5b7151fd28` |
+| `docs/figures/fig_preproc.pdf` | `450c8e1f3c0c983470c0505f60c7dc47ebd3394307a90c6dc3dc9748941493a0` |
+| `docs/figures/fig_accel.pdf` | `92bd1f75c39d9ada277c48d63bbe4e26e7da69c44b2138157b45f180fa036cae` |
+| `docs/figures/fig_fsm.pdf` | `0d7f9ff0794da87e5758006c1190afbc0ebce032cfa9e20e7209b4f112bfc214` |
+| `docs/figures/fig_confusion.pdf` | `22160acd0d48316224ed2b878199e6055af54388da456728af9c4cf54e99afee` |
+| `docs/figures/fig_latency.pdf` | `82ef15c642a9290b5bbf2ad29b43efc0b50e088d3cc45c31b201ccc21e37dbc4` |
+| `docs/figures/photo2_car.png` | `8628c4e602a2f762fa0682f0e5981623c0293438b16a24a095e0eaedb290f0b1` |
+| `docs/figures/photo2_track.png` | `aab0ae40418a18290a05244e31a734ad03ad623c08fbb11d5d7a7a188fb50d79` |
 
 ## Defect and fault-injection evidence (added 2026-12-19)
 

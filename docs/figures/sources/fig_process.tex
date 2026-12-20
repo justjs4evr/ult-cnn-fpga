@@ -1,0 +1,41 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  inner/.style={box,draw=#1,fill=white,minimum width=28mm,minimum height=15mm},
+  inner/.default=ink]
+\newcommand{\bt}[3]{{\fH #1}\\[0.8mm]{\color{host}#2}\\{\color{host}#3}}
+% 과정 1
+\draw[group,draw=ink,fill=hostL] (0,0) rectangle (64,-26);
+\node[anchor=north west,ink,font=\fT] at (2,-1.6) {과정 1\enspace 문제 정의·데이터 검수·모델 선정};
+\node[inner] (a) at (16.5,-16) {\bt{데이터 수집·수동 검수}{Webots 23,948장}{6분류·교차로 감속 정의}};
+\node[inner] (b) at (47.5,-16) {\bt{차선 CNN 선정·배선 계획}{조향 16×16 + 문맥 64×64}{파라미터 2,977개·보드 연결}};
+\draw[data,ink] (a.east) -- (b.west);
+% 과정 2
+\draw[group,draw=fpga,fill=fpgaL] (76,0) rectangle (140,-26);
+\node[anchor=north west,fpga,font=\fT] at (78,-1.6) {과정 2\enspace LLM 보조 설계·오류 수정 루프};
+\node[inner=fpga] (c) at (92.5,-16) {\bt{정수 규격·Verilog RTL}{층별 Q-형식·공유 MAC}{UART 460,800 bps·CRC16}};
+\node[inner=fpga] (d) at (123.5,-16) {\bt{합성·배치 배선·기록}{Gowin 20 MHz 타이밍 충족}{Tang Nano 20K 플래시 기록}};
+\draw[data,fpga] (c.east) -- (d.west);
+\draw[data,ink] (64,-16) -- (76,-16) node[midway,above=0.5mm,align=center,font=\fB,ink] {대화 기반\\기능 요청};
+% 결함
+\draw[group,draw=fpga,fill=white] (76,-30) rectangle (140,-43);
+\node[fpga,font=\fH] at (108,-33.2) {검증으로 발견·수정한 세 가지 설계 결함};
+\node[ink,font=\fB,align=center] at (108,-38.6) {① 정수 포화 55,532회 → Q-형식 조정\\② LUT4 초과 → 블록 ROM 전환\quad ③ \texttt{PLL\_L[0]} → \texttt{PLL\_L}};
+\draw[data,fpga] (92.5,-26) -- (92.5,-30);
+\draw[data,fpga] (123.5,-30) -- (123.5,-26);
+% 과정 3
+\draw[group,draw=ink,fill=hostL] (0,-48) rectangle (140,-84);
+\node[anchor=north west,ink,font=\fT] at (2,-49.6) {과정 3\enspace 도로 장면 분류 모델에서 실물 차량까지의 6단계 검증};
+\newcommand{\cell}[5]{\draw[box,draw=host,fill=white] (#1,#2) rectangle ++(43.5,-13);
+ \node[anchor=north west,align=left,inner sep=0,font=\fB] at ($(#1,#2)+(2,-1.6)$) {{\fH\color{fpga}#3}\\[0.7mm]#4\\#5};}
+\cell{2.5}{-54.5}{1\enspace 모델 분류 성능}{정답 라벨 2,406장}{정확도 85.41\%}
+\cell{48.25}{-54.5}{2\enspace 정수 변환 대조}{원본 모델과 정수 모델 비교}{4,569장 최종 분류 일치}
+\cell{94}{-54.5}{3\enspace RTL 시뮬레이션}{13종 입력 × 2회}{26프레임 층별 대조}
+\cell{2.5}{-69}{4\enspace 실물 보드 재생}{저장 입력 14종}{24개 응답 대조}
+\cell{48.25}{-69}{5\enspace 직접 카메라 시험}{실제 카메라 5프레임}{전처리·출력 대조}
+\cell{94}{-69}{6\enspace Pi 수신·차량 구동}{30초 수신·별도 CPU 비교}{5초·10초 감독 주행}
+\draw[data,ink] (24,-26) -- (24,-48) node[midway,right=1mm,align=left,font=\fB,ink] {원본 모델·정수 참조 프로그램\\(oracle)};
+\draw[data,ink] (108,-43) -- (108,-48);
+\end{tikzpicture}
+\end{document}

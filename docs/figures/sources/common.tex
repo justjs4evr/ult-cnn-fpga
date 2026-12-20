@@ -1,0 +1,33 @@
+% ===== KSEF 논문 그림 공통 디자인 토큰 =====
+\usepackage{fontspec}
+\usepackage{xetexko}
+\setmainfont{TeX Gyre Heros}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.9]
+\setmainhangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\setsanshangulfont{Noto Sans CJK KR}[BoldFont={Noto Sans CJK KR Bold}]
+\setmonohangulfont{Noto Sans CJK KR}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc,shapes.geometric}
+\usepackage{xcolor}
+% ---- 색: 강조 색은 파랑 하나(본 연구의 FPGA 가속기), 나머지는 무채색 ----
+\definecolor{ink}{HTML}{1B2A41}     % 본문 글자, 일반 화살표
+\definecolor{fpga}{HTML}{0072B2}    % 본 연구의 FPGA 가속기
+\definecolor{fpgaL}{HTML}{E6F1F8}
+\definecolor{host}{HTML}{5F6B78}    % 호스트·주변 장치·보조 글자
+\definecolor{hostL}{HTML}{F3F4F6}
+\definecolor{rule}{HTML}{C9D1D8}    % 격자·보조선
+% ---- 글자: 최종 인쇄 크기 기준, 세 단계 ----
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\fT}{\bfseries\fs{7.5}{9}}   % 그룹·패널 제목
+\newcommand{\fH}{\bfseries\fs{7}{8.4}}   % 상자 제목, 강조 값
+\newcommand{\fB}{\fs{6.5}{7.9}}          % 본문 라벨
+% ---- 선과 도형 ----
+\tikzset{
+  >={Stealth[length=2mm,width=1.5mm]},
+  box/.style={rounded corners=1mm,line width=0.5pt,align=center,inner sep=1mm,font=\fB},
+  group/.style={rounded corners=1.5mm,line width=0.8pt},
+  data/.style={->,line width=0.7pt},
+  mem/.style={->,line width=0.7pt,densely dotted},
+  ctl/.style={->,line width=0.7pt,dash pattern=on 1.4mm off 0.9mm,ink},
+}

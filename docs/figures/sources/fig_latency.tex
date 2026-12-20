@@ -1,0 +1,22 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\def\X{35}\def\S{0.1365}\def\H{5.2}
+\foreach \t in {50,100,...,350} \draw[rule,line width=0.4pt] (\X+\t*\S,0.5) -- (\X+\t*\S,-35.5);
+\foreach \y/\c/\d/\v/\a/\b in {-4/fpga/fpga/31.611/{FPGA CNN 코어 추론}/{632,216사이클, 20 MHz},
+                            -13/host/host/94.835/{UART 입력 전송 하한}/{4,370바이트, 460,800 bps},
+                            -22/hostL/host/128.723/{직접 카메라 UART 왕복}/{실측 5프레임 평균},
+                            -31/white/host/315.150/{Pi 연속 수신 간격}/{촬영·전처리·USB 포함}}{
+  \filldraw[fill=\c,draw=\d,line width=0.5pt] (\X,\y+\H/2) rectangle (\X+\v*\S,\y-\H/2);
+  \node[anchor=east,align=right,font=\fB] at (\X-1.2,\y) {\a\\{\color{host}\b}};}
+\node[anchor=west,font=\fH,fpga] at (\X+31.611*\S+0.8,-4) {31.611 ms};
+\node[anchor=west,font=\fH,ink] at (\X+94.835*\S+0.8,-13) {94.835 ms};
+\node[anchor=west,font=\fH,ink] at (\X+128.723*\S+0.8,-22) {128.723 ms};
+\node[anchor=east,font=\fH,ink] at (\X+315.150*\S-0.8,-31) {315.150 ms};
+\draw[ink,line width=0.5pt] (\X,0.5) -- (\X,-35.5) -- (\X+352*\S,-35.5);
+\foreach \t in {0,50,...,350}{\draw[ink,line width=0.5pt] (\X+\t*\S,-35.5) -- (\X+\t*\S,-36.3);
+  \node[anchor=north,font=\fB] at (\X+\t*\S,-36.4) {\t};}
+\node[anchor=north,font=\fH] at (\X+175*\S,-39.6) {소요 시간 (ms)};
+\end{tikzpicture}
+\end{document}

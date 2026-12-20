@@ -1,0 +1,17 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[anchor=north west,inner sep=0] (raw) at (0,0) {\includegraphics[width=30mm]{pre_raw_up.png}};
+\node[anchor=north west,inner sep=0] (s16) at (42,-3.25) {\includegraphics[width=16mm]{pre_16_up.png}};
+\node[anchor=north west,inner sep=0] (c64) at (66,-3.25) {\includegraphics[width=16mm]{pre_64_up.png}};
+\foreach \n in {raw,s16,c64} \draw[host,line width=0.5pt] (\n.north west) rectangle (\n.south east);
+\coordinate (o) at (31.5,-11.25);
+\draw[data,ink] (o) -- (41.2,-11.25);
+\draw[data,ink] (o) .. controls (35.5,3.2) and (60,3.2) .. (65.3,-6.6);
+\node[anchor=north,font=\fB] at (raw.south) {원본 160×120};
+\node[anchor=north,font=\fB] at (s16.south) {조향 16×16};
+\node[anchor=north,font=\fB] at (c64.south) {문맥 64×64};
+\node[anchor=north,font=\fB,host] at (62,-24.4) {256바이트 + 4,096바이트};
+\end{tikzpicture}
+\end{document}
