@@ -1,6 +1,6 @@
 # ULT-CNN FPGA Accelerator
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25434029.svg)](https://doi.org/10.5281/zenodo.25434029)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25433654.svg)](https://doi.org/10.5281/zenodo.25433654)
 
 **LLM-assisted RTL design of a CNN inference accelerator on a low-cost FPGA (Sipeed Tang Nano 20K), deployed on a small autonomous vehicle to offload lane-scene inference from a Raspberry Pi.**
 
@@ -181,7 +181,7 @@ The training dataset (23,948 Webots images in six classes, hand-labelled, split 
 
 ## Citation
 
-The current version is [`v1.3-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.3-mcsoc2027) (generative-AI disclosure for both papers, KSEF 2027 and MCSoC 2027), DOI [10.5281/zenodo.25434029](https://doi.org/10.5281/zenodo.25434029); all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737). Earlier: `v1.2-ksef2027` [10.5281/zenodo.25433654](https://doi.org/10.5281/zenodo.25433654), `v1.1-mcsoc2027` [10.5281/zenodo.25410341](https://doi.org/10.5281/zenodo.25410341), `v1.0-mcsoc2027` [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738).
+The current version is [`v1.3-mcsoc2027`](https://github.com/justjs4evr/ult-cnn-fpga/releases/tag/v1.3-mcsoc2027) (generative-AI disclosure for both papers, KSEF 2027 and MCSoC 2027; not archived on Zenodo); all versions: [10.5281/zenodo.25409737](https://doi.org/10.5281/zenodo.25409737). Latest archived: `v1.2-ksef2027` [10.5281/zenodo.25433654](https://doi.org/10.5281/zenodo.25433654). Earlier: `v1.1-mcsoc2027` [10.5281/zenodo.25410341](https://doi.org/10.5281/zenodo.25410341), `v1.0-mcsoc2027` [10.5281/zenodo.25409738](https://doi.org/10.5281/zenodo.25409738).
 
 The accompanying paper (submitted to IEEE MCSoC 2027):
 
