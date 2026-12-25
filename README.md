@@ -212,7 +212,7 @@ OpenAI Codex (model gpt-6.1-sol, Oct 2026) was the main tool for designing and r
 
 A dash means that paper's disclosure does not state the item. It does not mean the item was done by an LLM.
 
-**IEEE MCSoC 2027.** OpenAI Codex (model gpt-6.1-sol, Oct 2026) generated the RTL, integer reference, testbenches and host code; LLMs were also used to draft and edit the paper. The author defined the specifications, the model, the oracles and the fault categories, carried out the hardware integration and physical inspection, and takes full responsibility for the content.
+**IEEE MCSoC 2027.** OpenAI Codex generated the design files and software listed in Section III-D, including the RTL, testbenches, and host and UNO software, and applied the injected faults. The author defined the specifications, model, oracles, and fault categories, and carried out the hardware integration and physical inspection. The author takes full responsibility for the content.
 
 **KSEF 2027.** 본 연구의 주제인 LLM 기반 하드웨어 설계·검증을 수행하기 위해, FPGA 추론 회로의 RTL 설계와 수정에는 OpenAI Codex를 주로 사용하였으며, 고정소수점 변환 스크립트, Verilog RTL, 검증·수신·구동 코드의 작성과 수정, 시험 실행과 기록 해석, 변이 시험의 결함 적용에 LLM을 활용하였다. 연구자는 차량의 기능과 이식할 모델을 정의하고, 각 검증 단계의 판정 기준(오라클)과 결함 범주를 설계했으며, 도로 사진의 라벨을 전수 검수했고, 하드웨어 배선·전원 조작과 LED·차량 주행 관찰을 직접 수행하고, 생성된 모든 코드와 산출 수치를 실행 기록과 대조하여 최종 검증하였다.
 
